@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101611">
+<title>烟柳 · 山水行</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#1c231e;color:#fff9e7;font:15px "Songti SC","Noto Serif CJK SC",STSong,serif;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+button{cursor:pointer;color:inherit;background:none;font:inherit;border:0;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:1px solid #ffefc1;outline-offset:4px}
+#curtain{position:fixed;inset:0;z-index:4;display:grid;place-content:center;text-align:center;pointer-events:none;background:#19201b;transition:opacity .7s}
+#curtain strong{font-size:clamp(36px,5vw,70px);font-weight:400;letter-spacing:.34em;padding-left:.34em}
+#curtain span{font-size:15px;color:#d8dcca;margin:1.2em 24px 0;letter-spacing:.15em;max-width:36em}
+#hud{position:fixed;inset:0;pointer-events:none;transition:opacity .45s}
+#hud button{pointer-events:auto}
+#tools{display:flex;align-items:center;gap:11px;position:absolute;right:clamp(16px,2vw,34px);top:clamp(16px,3vh,34px)}
+#tools button,.action{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffeabe52;background:#101b19a8;box-shadow:0 1px 9px #0002;backdrop-filter:blur(9px)}
+#tools button:hover,.action:hover{background:#15201dd9;border-color:#ffefd9}
+#help{font:italic 21px Georgia,serif}
+#sound{position:relative;color:#fff4d7}
+#sound::before{content:"";width:10px;height:16px;margin-right:7px;background:currentColor;clip-path:polygon(0 31%,34% 31%,100% 0,100% 100%,34% 69%,0 69%)}
+#sound i,#sound i::before{position:absolute;width:13px;height:13px;border-radius:50%;border:1.5px solid transparent;border-right-color:currentColor}
+#sound i{right:7px}
+#sound i::before{content:"";inset:-5px;width:20px;height:20px}
+#sound[aria-pressed=false] i{display:none}
+#sound[aria-pressed=false]::after{content:"";position:absolute;height:1.5px;width:22px;background:currentColor;box-shadow:0 1px 1px #17201b;transform:rotate(-47deg)}
+#cycle::before{content:"";width:16px;height:16px;border-radius:50%;box-shadow:inset -5px -3px #fff7e0;transform:rotate(40deg)}
+#cycle.night::before{background:#ffedc1;box-shadow:0 0 9px #ffd991}
+#home::before{content:"↺";font:22px Georgia,serif}
+#guide{position:absolute;bottom:max(23px,4vh);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:24px;background:linear-gradient(90deg,transparent,#0a1412ad 10%,#0a1412ad 90%,transparent);padding:15px 58px;white-space:nowrap;text-shadow:0 1px 5px #0009;transition:opacity .55s}
+#guide button,#guide span{display:flex;align-items:center;gap:8px;letter-spacing:.09em;font-size:14px}
+#guide kbd{font:500 12px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:.07em;padding:4px 7px;border-radius:4px;border:1px solid #f7efd794;min-width:28px;color:#fff7dd;line-height:1.1;text-align:center}
+#guide.dim,#hud.hidden{opacity:0}
+#ring,#dismiss{position:absolute;backdrop-filter:blur(7px);color:#fff4ce;text-shadow:0 1px 3px #191a17}
+#ring{left:50%;bottom:max(19%,112px);transform:translateX(-50%);padding:11px 22px;background:linear-gradient(105deg,#151b19cf,#332716bf);border:1px solid #efd68aa6;border-radius:3px;letter-spacing:.17em;font-size:18px;box-shadow:0 1px 14px #16100a4d}
+#ring kbd{font:14px Georgia,serif;border:1px solid #ffe8b692;margin-right:12px;padding:1px 5px;border-radius:3px}
+#ring:hover{border-color:#ffe2a6;background:#392913dd}
+#dismiss{right:24px;top:24px;display:none;background:#131a1c72;padding:6px 12px;letter-spacing:.12em;border-radius:3px}
+#bearing{position:absolute;top:max(26px,5vh);width:100%;text-align:center;letter-spacing:.1em;font-size:15px;text-shadow:0 1px 3px #051411,0 1px 8px #112423,0 0 11px #111}
+#bearing i{display:inline-block;margin-right:10px;font:normal 19px Georgia;color:#ffebb3;filter:drop-shadow(0 1px 2px #152526)}
+#hud.ceremony>*{display:none}
+#hud.hidden button,#guide.dim button{pointer-events:none}
+#note{position:absolute;bottom:16%;width:100%;text-align:center;letter-spacing:.15em;text-shadow:0 1px 6px #000,0 1px 14px #000;opacity:0;transition:opacity .3s}
+#helpbox{position:absolute;right:24px;top:80px;padding:16px 23px;border:1px solid #e8ca902e;background:#0d1918db;backdrop-filter:blur(18px);border-radius:8px;font:14px -apple-system,"PingFang SC",sans-serif;line-height:2.2;max-height:calc(100dvh - 140px);overflow:auto;pointer-events:auto}
+#helpbox div{display:flex;justify-content:space-between;gap:36px}
+#helpbox b{font-weight:400;color:#f4da9e}
+#helpbox footer{margin-top:10px;padding-top:9px;border-top:1px solid #eee9d931;font-size:12px;line-height:1.65;color:#d8dcca}
+#helpbox a{color:inherit;text-underline-offset:3px}
+#joy,#mobile{display:none}
+[hidden]{display:none!important}
+@media(min-width:761px) and (max-width:1000px){
+  #guide{gap:13px;padding:13px 15px}
+  #guide button,#guide span{font-size:13px;gap:6px;letter-spacing:.04em}
+}
+@media(pointer:coarse),(max-width:760px){
+  #ring kbd{display:none}
+  #hud.ceremony #dismiss{display:block}
+  #guide{display:none}
+  #tools{right:18px;top:18px}
+  #bearing{width:auto;top:27px;left:20px;font-size:14px}
+  #helpbox{right:14px;max-width:calc(100vw - 28px)}
+  #helpbox div{gap:12px}
+  #mobile{display:flex;gap:10px;align-items:center;position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(34px,env(safe-area-inset-bottom))}
+  .action{width:50px;height:50px;font-size:16px}
+  #take{width:64px;height:64px}
+  #joy{display:grid;place-items:center;position:absolute;bottom:32px;left:max(28px,env(safe-area-inset-left));width:100px;height:100px;border-radius:50%;border:1px solid #fff6;background:#15211b38;pointer-events:auto;touch-action:none}
+  #joy i{display:block;border-radius:50%;background:#eee9d986;border:1px solid #fff9;width:42px;height:42px}
+  #hud.hidden #joy{pointer-events:none}
+  #note{bottom:25%}
+}
+@media(max-width:380px){#tools{gap:6px;right:12px}#bearing{left:12px;font-size:12px}}
+</style>
+</head>
+<body>
+<canvas id="world" tabindex="0" aria-label="烟柳水镇，拖动环顾，空格御剑或落地"></canvas>
+<div id="curtain"><strong>烟柳</strong><span id="load">山水渐入</span></div>
+<div id="hud">
+  <div id="tools">
+    <button id="sound" title="开启声音 M" aria-label="开启声音" aria-pressed="false" aria-keyshortcuts="M"><i></i></button>
+    <button id="cycle" title="切换昼夜 N" aria-label="切换昼夜"></button>
+    <button id="home" title="回到水镇 R" aria-label="回到水镇"></button>
+    <button id="help" title="操作说明" aria-label="操作说明">?</button>
+  </div>
+  <div id="helpbox" hidden>
+    <section id="instructions">
+    <div>步行 <b>W A S D</b></div>
+    <div>调整视角 <b>拖动鼠标 / 方向键</b></div>
+    <div>御剑 / 落地 <b>空格</b></div>
+    <div>上升 / 下降 <b>E / Q</b></div>
+    <div>钟阁叩钟 / 乘龙 <b>F</b></div>
+    <div>御剑和骑龙都朝画面中央飞</div>
+    <div>前后 / 转向 <b>W S / A D</b></div>
+    <div>保持航向环顾 <b>按住右键拖动</b></div>
+    <div>下龙御剑 <b>空格</b></div>
+    <div>回到钟阁可再次召唤</div>
+    <div>跳过演出 <b>Esc</b></div>
+    <div>加速 <b>Shift</b></div>
+    <div>调整视距 <b>滚轮</b></div>
+    <div>切换昼夜 <b>N</b></div>
+    <div>声音开关 <b>M</b></div>
+    <div>回到水镇 <b>R</b></div>
+    <div>隐藏 / 显示界面 <b>H</b></div>
+    <div>保存无界面截图 <b>P</b></div>
+    </section>
+    <footer>行走、跑步与待机动捕改编自<br><a href="https://www.ianxmason.com/100style/" target="_blank" rel="noopener">100STYLE · Ian Mason</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></footer>
+  </div>
+  <div id="note" role="status"></div>
+  <div id="bearing" hidden><i>↑</i><span></span></div>
+  <button id="ring" hidden aria-label="叩钟" aria-keyshortcuts="F"><kbd>F</kbd><span>叩钟</span></button>
+  <button id="dismiss">跳过</button>
+  <div id="guide">
+    <span><kbd>W A S D</kbd><i id="move" style="font-style:normal">移动</i></span>
+    <span id="look">拖动环顾</span>
+    <button id="fly"><kbd>空格</kbd><i style="font-style:normal">御剑</i></button>
+    <span id="updown" hidden><kbd>E</kbd>升 <kbd>Q</kbd>降</span>
+    <span><kbd>Shift</kbd>加速</span>
+    <span><kbd>H</kbd>隐界面</span>
+  </div>
+  <div id="joy"><i></i></div>
+  <div id="mobile">
+    <button id="down" class="action" hidden>降</button>
+    <button id="up" class="action" hidden>升</button>
+    <button id="take" class="action">御剑</button>
+  </div>
+</div>
+<script>/* BUNDLE */</script>
+</body></html>

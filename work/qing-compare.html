@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>烟柳 · 初晴实机对照与 Midjourney 原画</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--paper:#f5ead2;--gold:#d5b582;--ink:#101514}
+body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.5 "Inter","PingFang SC","Microsoft YaHei",sans-serif}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+article{width:min(96vw,1920px,calc((100vh - 167px)*1.77778));min-width:min(96vw,680px);padding:10px 0 14px}
+header,.modes,h1{display:flex;align-items:center}
+header{justify-content:space-between;min-height:52px;gap:10px;padding-bottom:8px}
+h1{font:400 25px/1.1 "Songti SC","STSong",serif;letter-spacing:.14em;margin:0;gap:16px}
+h1 span{font:400 13px/1.5 "PingFang SC",sans-serif;color:#b5b7a9;letter-spacing:.15em;border-left:1px solid #54584e;padding-left:16px}
+button{border:0;padding:0;background:none;color:#a2aaa0;font:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:var(--paper)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.modes{gap:clamp(12px,2vw,28px)}
+.modes button{padding:8px 0;position:relative;white-space:nowrap}
+.modes button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:20%;right:20%;height:1px;background:var(--gold)}
+#view{--cut:50%;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;background:#1b2321;user-select:none;-webkit-user-select:none}
+.plate,#split{position:absolute;inset:0;overflow:hidden;margin:0}
+.plate{pointer-events:none}
+.plate img{position:absolute;width:200%;height:400%;max-width:none;left:var(--x);top:var(--y)}
+.plate .detail{height:200%}
+#artwork,#artwork img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#101514}
+#artwork.compare img{object-fit:cover}
+#new{clip-path:inset(0 0 0 var(--cut))}
+#seam{position:absolute;inset:0 auto 0 var(--cut);transform:translateX(-50%);width:1.5px;background:#fff9e7;box-shadow:0 0 4px #10131199;pointer-events:none}
+#seam::before{content:"";position:absolute;top:50%;left:50%;width:39px;height:39px;border:1px solid var(--paper);border-radius:50%;background:#10151499;transform:translate(-50%,-50%)}
+#seam i,#seam b{position:absolute;top:50%;width:8px;height:8px;border:solid var(--paper);border-width:0 1.5px 1.5px 0}
+#seam i{transform:translate(-9px,-50%) rotate(135deg)}
+#seam b{transform:translate(3px,-50%) rotate(-45deg)}
+#split{appearance:none;-webkit-appearance:none;border:0;padding:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#split::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:1px;height:100%}
+#split::-moz-range-thumb{width:1px;height:100%;border:none}
+#view:has(:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(5px,1vw,14px);margin-top:14px}
+#concepts{grid-template-columns:repeat(6,minmax(0,1fr))}
+nav button{display:flex;align-items:center;gap:7px;flex-direction:column;font-size:13px;letter-spacing:.1em}
+canvas{display:block;width:100%;height:clamp(34px,6vh,64px);object-fit:cover;opacity:.6;transition:opacity .15s}
+button:hover canvas,button[aria-pressed=true] canvas{opacity:1}
+button[aria-pressed=true] canvas{outline:1px solid var(--gold);outline-offset:2px}
+nav button[aria-pressed=true]{color:#eed09c}
+@media(max-width:680px){
+  article{width:96vw}
+  header{padding:0 3px 7px}
+  .modes{gap:clamp(7px,2.3vw,14px);font-size:clamp(12px,3.3vw,14px)}
+  h1{font-size:21px;letter-spacing:.06em}
+  h1 span{display:none}
+  nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 9px;padding:0 3px}
+  #concepts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  nav button{font-size:12px;gap:5px}
+  canvas{height:auto;aspect-ratio:16/9}
+  #seam::before{width:33px;height:33px}
+}
+@media(max-width:355px){
+  h1{display:none}
+  .modes{width:100%;justify-content:space-between}
+}
+@media(orientation:landscape) and (max-height:560px){
+  article{min-width:0;width:min(97vw,calc((100dvh - 87px)*1.77778));padding:2px 0}
+  nav{grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin:6px 0 0;padding:0}
+  #concepts{grid-template-columns:repeat(6,minmax(0,1fr))}
+  nav button{font-size:12px;letter-spacing:0;padding:4px 0}
+  h1{font-size:19px}
+  h1 span,canvas{display:none}
+  header{min-height:0;padding-bottom:5px}
+  .modes button{font-size:12px;padding:6px 0}
+}
+</style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>烟柳<span>左 · MJ 原画　右 · 初晴实机</span></h1>
+      <div class="modes" role="group" aria-label="显示方式">
+        <button value="1000">晨岚</button>
+        <button value="500">前后对照</button>
+        <button value="0">初晴实机</button>
+        <button value="art">MJ 原画</button>
+        <button value="mj">原画对照</button>
+      </div>
+    </header>
+    <div id="view">
+      <div class="plate" id="old">
+        <img alt="晨岚原版" draggable="false" src="data:image/jpeg;base64,BASE_PLATE">
+        <img hidden class="detail" alt="晨岚模型" draggable="false" src="data:image/jpeg;base64,BASE_DETAIL">
+      </div>
+      <div id="artwork" hidden>CONCEPT_IMAGES</div>
+      <div class="plate" id="new">
+        <img alt="初晴新版" draggable="false" src="data:image/jpeg;base64,NEW_PLATE">
+        <img hidden class="detail" alt="初晴模型" draggable="false" src="data:image/jpeg;base64,NEW_DETAIL">
+      </div>
+      <div id="seam" aria-hidden="true"><i></i><b></b></div>
+      <input type="range" min="0" max="1000" value="500" id="split" aria-label="左右拖动对照原画与初晴实机">
+    </div>
+    <nav id="shots" aria-label="实机场景"></nav>
+    <nav id="concepts" hidden aria-label="Midjourney 原画"></nav>
+  </article>
+</main>
+<script>
+const view=document.querySelector('#view')
+const split=document.querySelector('#split')
+const seam=document.querySelector('#seam')
+const modes=document.querySelectorAll('.modes button')
+const scenes=['烟柳初晴','夜归烟柳','拱桥','早市','柳岸','山门','飞瀑','河灯','茶楼','小舟','云灯','灯市']
+const plates=document.querySelectorAll('.plate')
+const shots=document.querySelector('#shots')
+const concepts=document.querySelector('#concepts')
+const art=document.querySelector('#artwork')
+const paintings=Array.from(art.children)
+const caption=document.querySelector('h1 span')
+const guideForShot=[0,5,0,0,0,4,3,5,0,0,5,5]
+const shotForGuide=[0,null,null,6,5,1]
+let currentShot=0
+let reference=false
+function mark(group,index){
+  Array.from(group.children).forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+}
+function changeView(mode){
+  const gallery=mode==='art'
+  reference=mode==='mj'
+  art.classList.toggle('compare',reference)
+  art.hidden=!gallery&&!reference
+  concepts.hidden=!gallery
+  shots.hidden=split.hidden=gallery
+  plates.forEach(plate=>plate.hidden=gallery || (reference && plate.id==='old'))
+  if(gallery){
+    caption.textContent='Midjourney 概念原画'
+    seam.hidden=true
+    mark(modes[0].parentElement,3)
+    return
+  }
+  if(reference)select(guideForShot[currentShot]===5?1:0)
+  const left=reference?'MJ 原画':'晨岚'
+  split.setAttribute('aria-label','左右拖动对照'+left+'与初晴实机')
+  reveal(reference?500:Number(mode))
+}
+function reveal(value){
+  const percent=value/10
+  const left=reference?'MJ 原画':'晨岚'
+  split.value=value
+  split.setAttribute('aria-valuetext','左侧'+left+' '+Math.round(percent)+'%，右侧初晴 '+Math.round(100-percent)+'%')
+  view.style.setProperty('--cut',percent+'%')
+  seam.hidden=value===0||value===1000
+  caption.textContent='左 · '+left+'　右 · 初晴实机'
+  if(seam.hidden)caption.textContent=value===0?'初晴实机':left
+  const highlighted=value===0?2:value===1000?0:1
+  mark(modes[0].parentElement,reference?4:highlighted)
+}
+split.addEventListener('input',()=>reveal(split.valueAsNumber))
+function showPainting(index){
+  paintings.forEach((painting,i)=>painting.hidden=i!==index)
+  mark(concepts,index)
+}
+modes.forEach(button=>button.addEventListener('click',()=>changeView(button.value)))
+function select(index){
+  if(reference && index>1)changeView('500')
+  currentShot=index
+  view.style.setProperty('--x',-(index%2)*100+'%')
+  view.style.setProperty('--y',-Math.floor(index%8/2)*100+'%')
+  mark(shots,index)
+  plates.forEach(plate=>{
+    const [world,detail]=plate.children
+    world.hidden=index>=8
+    detail.hidden=!world.hidden
+    const image=world.hidden?detail:world
+    image.alt=scenes[index]+' · '+(plate.id==='old'?'晨岚原版':'初晴新版')
+  })
+  showPainting(guideForShot[index])
+}
+function thumbnail(group,name,onSelect){
+  const button=document.createElement('button')
+  const preview=document.createElement('canvas')
+  preview.width=320
+  preview.height=180
+  preview.setAttribute('aria-hidden','true')
+  button.append(preview,name)
+  button.addEventListener('click',onSelect)
+  group.append(button)
+  const ctx=preview.getContext('2d')
+  ctx.imageSmoothingQuality='high'
+  return ctx
+}
+const updated=document.querySelectorAll('#new img')
+const ready=Array.from(updated,image=>image.decode())
+scenes.forEach((name,index)=>{
+  const ctx=thumbnail(shots,name,()=>select(index))
+  const sheet=index<8?0:1
+  ready[sheet].then(()=>{
+    ctx.drawImage(updated[sheet],1920*(index%2),1080*Math.floor(index%8/2),1920,1080,0,0,320,180)
+  })
+})
+paintings.forEach((image,index)=>{
+  const ctx=thumbnail(concepts,image.alt,()=>{
+    if(guideForShot[currentShot]!==index && shotForGuide[index]!==null) select(shotForGuide[index])
+    showPainting(index)
+  })
+  image.decode().then(()=>ctx.drawImage(image,0,0,320,180))
+})
+changeView('mj')
+</script>
+</body>
+</html>

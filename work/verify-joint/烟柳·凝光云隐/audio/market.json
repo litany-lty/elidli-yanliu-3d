@@ -1,0 +1,110 @@
+{
+  "bao0": {
+    "offset": 0.12,
+    "duration": 1.81041
+  },
+  "bao1": {
+    "offset": 2.05041,
+    "duration": 1.90406
+  },
+  "bao2": {
+    "offset": 4.07447,
+    "duration": 1.64312
+  },
+  "tea0": {
+    "offset": 5.83759,
+    "duration": 2.05428
+  },
+  "tea1": {
+    "offset": 8.01187,
+    "duration": 1.66397
+  },
+  "tea2": {
+    "offset": 9.79584,
+    "duration": 1.50878
+  },
+  "china0": {
+    "offset": 11.42463,
+    "duration": 3.29728
+  },
+  "china1": {
+    "offset": 14.84191,
+    "duration": 3.15034
+  },
+  "china2": {
+    "offset": 18.11225,
+    "duration": 2.65375
+  },
+  "spring0": {
+    "offset": 20.886,
+    "duration": 1.95569
+  },
+  "spring1": {
+    "offset": 22.96169,
+    "duration": 1.54116
+  },
+  "spring2": {
+    "offset": 24.62284,
+    "duration": 0.97159
+  },
+  "pot0": {
+    "offset": 25.71444,
+    "duration": 3.07434
+  },
+  "pot1": {
+    "offset": 28.90878,
+    "duration": 2.31703
+  },
+  "pot2": {
+    "offset": 31.34581,
+    "duration": 2.25847
+  },
+  "bun0": {
+    "offset": 33.72428,
+    "duration": 1.70172
+  },
+  "bun1": {
+    "offset": 35.546,
+    "duration": 2.65203
+  },
+  "bun2": {
+    "offset": 38.31803,
+    "duration": 2.39469
+  },
+  "baoReply": {
+    "offset": 40.83272,
+    "duration": 1.25881
+  },
+  "teaReply": {
+    "offset": 42.21153,
+    "duration": 1.55956
+  },
+  "chinaReply": {
+    "offset": 43.89109,
+    "duration": 2.38522
+  },
+  "springReply": {
+    "offset": 46.39631,
+    "duration": 1.84006
+  },
+  "potReply": {
+    "offset": 48.35637,
+    "duration": 1.89184
+  },
+  "bunReply": {
+    "offset": 50.36822,
+    "duration": 2.04569
+  },
+  "food": {
+    "offset": 52.53391,
+    "duration": 0.982
+  },
+  "pottery": {
+    "offset": 53.63591,
+    "duration": 1.144
+  },
+  "tea": {
+    "offset": 54.89991,
+    "duration": 0.88597
+  }
+}

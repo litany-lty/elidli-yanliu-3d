@@ -1,0 +1,29 @@
+import {build} from 'esbuild'
+import fs from 'node:fs'
+import {fileURLToPath} from 'node:url'
+process.chdir(fileURLToPath(new URL('.',import.meta.url)))
+const preview=process.argv.includes('--preview')
+const edition=process.argv.includes('--youlin') ? '游鳞'
+  : process.argv.includes('--jiangnan') ? '烟雨江南'
+  : process.argv.includes('--ningmou') ? '凝眸'
+  : process.argv.includes('--lingxi') ? '灵犀'
+  : process.argv.includes('--aurum') ? '臻华'
+  : process.argv.includes('--flow') ? '行云'
+  : process.argv.includes('--crafted') ? '精工' : process.argv.includes('--moonwalk') ? '渡月' : null
+const result = await build({
+  absWorkingDir:process.cwd(),
+  entryPoints:['game.js'],bundle:true,format:'iife',write:false,
+  define:{__PREVIEW__:String(preview)},
+  minify:!preview,legalComments:'inline',loader:{'.webp':'dataurl','.jpg':'dataurl','.png':'dataurl','.mp3':'binary','.bin':'binary'}
+})
+const license=fs.readFileSync('node_modules/three/LICENSE','utf8')+'\n'+fs.readFileSync('art/meshoptimizer-LICENSE.md','utf8')
+const template=fs.readFileSync('index.html','utf8')
+const html=edition ? template.replace('<title>烟柳 · 山水行</title>',`<title>烟柳 · ${edition}</title>`) : template
+const page=html.replace('/* BUNDLE */',()=>
+  '/*\n'+license+'\n*/\n'+result.outputFiles[0].text.replaceAll('</script','<\\/script'))
+const dest=edition ? `../../outputs/烟柳·${edition}.html`
+  : process.argv.includes('--landscape') ? '../../outputs/烟柳·山水行.html'
+  : process.argv.includes('--market') ? '../../outputs/烟柳·人间早市.html'
+  : preview ? '../demo/index.html' : '../demo/烟柳.html'
+fs.writeFileSync(dest,page)
+console.log(dest,(Buffer.byteLength(page)/1048576).toFixed(2)+' MB')
